@@ -2,103 +2,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ASTRA CORE - Study Assistant</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      text-align: center;
-    }
-    header {
-      background: #17243a;
-      padding: 25px;
-      color: #72b7ff;
-    }
-    main {
-      max-width: 600px;
-      margin: 30px auto;
-      padding: 20px;
-    }
-    .panel {
-      background: #1b2940;
-      padding: 25px;
-      border-radius: 14px;
-    }
-    input, select, button {
-      width: 100%;
-      padding: 14px;
-      margin: 10px 0;
-      border-radius: 8px;
-      box-sizing: border-box;
-    }
-    button {
-      background: #287bd1;
-      color: white;
-      border: none;
-      font-weight: bold;
-    }
-    input, select {
-      background: #101827;
-      color: white;
-      border: 1px solid #52647d;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASTRA CORE - Student Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:white}
+header{background:#151e35;padding:20px;text-align:center}
+header h1{color:#65d6ff;margin:0}
+header p{color:#b8c5dc}
+main{max-width:850px;margin:auto;padding:18px}
+.card{background:#17223b;padding:18px;border-radius:14px;margin:14px 0}
+h2{color:#65d6ff}
+input,select{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px}
+button{background:#168bd0;color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;margin:5px;cursor:pointer}
+button:hover{background:#0873b5}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.subject{background:#243452;padding:16px;border-radius:10px;text-align:center}
+.small{color:#b8c5dc;font-size:14px}
+nav{display:flex;flex-wrap:wrap;justify-content:center}
+section{display:none}
+#home{display:block}
+footer{text-align:center;color:#9ba9c3;padding:20px}
+</style>
 </head>
 <body>
-  <header>
-    <h1>ASTRA CORE</h1>
-    <p>Your intelligent study companion</p>
-  </header>
 
-  <main>
-    <section class="panel" id="register">
-      <h2>Student Registration</h2>
-      <p>Join our SS3 study community.</p>
+<header>
+<h1>ASTRA CORE</h1>
+<p>Your study partner for success</p>
+</header>
 
-      <form id="registrationForm">
-        <input id="name" placeholder="Full name" required>
-        <input id="email" type="email" placeholder="Email address" required>
+<main>
+<div id="register" class="card">
+<h2>Student Registration</h2>
+<p class="small">Register to enter the ASTRA CORE study platform.</p>
+<form id="regForm">
+<input id="studentName" placeholder="Full name" required>
+<input id="studentEmail" type="email" placeholder="Email address" required>
+<select id="studentSubject" required>
+<option value="">Choose your favourite subject</option>
+<option>Mathematics</option>
+<option>English</option>
+<option>Physics</option>
+<option>Chemistry</option>
+</select>
+<button type="submit">Register and Continue</button>
+</form>
+</div>
 
-        <select required>
-          <option value="">Select class</option>
-          <option>SS3</option>
-        </select>
+<div id="dashboard" style="display:none">
+<div class="card">
+<h2 id="welcome">Welcome!</h2>
+<p>Welcome to your ASTRA CORE student dashboard.</p>
+<p class="small">Class: SS3 | Goal: 2027 JAMB</p>
+</div>
 
-        <select required>
-          <option value="">Choose subject</option>
-          <option>Mathematics</option>
-          <option>English</option>
-          <option>Physics</option>
-          <option>Chemistry</option>
-        </select>
+<nav>
+<button onclick="showPage('home')">Dashboard</button>
+<button onclick="showPage('subjects')">Subjects</button>
+<button onclick="showPage('quiz')">Quizzes</button>
+<button onclick="showPage('ranking')">Rankings</button>
+<button onclick="showPage('schedule')">Study Schedule</button>
+</nav>
 
-        <button type="submit">Register</button>
-      </form>
-    </section>
+<section id="home">
+<div class="card">
+<h2>Your Learning Overview</h2>
+<div class="grid">
+<div class="subject"><h3>4</h3><p>JAMB Subjects</p></div>
+<div class="subject"><h3>300+</h3><p>Target Score</p></div>
+<div class="subject"><h3>10</h3><p>Questions per Quiz</p></div>
+<div class="subject"><h3>Weekly</h3><p>Rankings</p></div>
+</div>
+</div>
+<div class="card">
+<h2>Next Study Sessions</h2>
+<p>Saturday — 10:00 AM</p>
+<p>Sunday — Time to be confirmed</p>
+</div>
+</section>
 
-    <section class="panel" id="dashboard" hidden>
-      <h2>Welcome, <span id="student"></span>!</h2>
-      <p>Welcome to ASTRA CORE.</p>
-      <p>10-question quizzes</p>
-      <p>Weekly student rankings</p>
-      <p>Saturday: 10 AM</p>
-      <p>Sunday: Time to be confirmed</p>
-    </section>
-  </main>
+<section id="subjects">
+<div class="card">
+<h2>Your JAMB Subjects</h2>
+<div class="grid">
+<div class="subject">Mathematics</div>
+<div class="subject">English</div>
+<div class="subject">Physics</div>
+<div class="subject">Chemistry</div>
+</div>
+</div>
+</section>
 
-  <script>
-    document.getElementById("registrationForm")
-      .addEventListener("submit", function(event) {
-        event.preventDefault();
-        document.getElementById("student").textContent =
-          document.getElementById("name").value;
-        document.getElementById("register").hidden = true;
-        document.getElementById("dashboard").hidden = false;
-      });
-  </script>
+<section id="quiz">
+<div class="card">
+<h2>Quiz Centre</h2>
+<p>ASTRA CORE quizzes will contain 10 questions.</p>
+<p>Answer all questions before submitting. You can change your answers before submission.</p>
+<p class="small">After marking, explanations will be shown for wrong answers.</p>
+<p>Quiz activities are coming soon!</p>
+</div>
+</section>
+
+<section id="ranking">
+<div class="card">
+<h2>Weekly Rankings</h2>
+<p>Student rankings will appear here.</p>
+<p class="small">Scores and rankings shown here are not connected to a shared student database yet.</p>
+</div>
+</section>
+
+<section id="schedule">
+<div class="card">
+<h2>Study Schedule</h2>
+<p>Saturday — 10:00 AM</p>
+<p>Sunday — Time to be confirmed</p>
+<p class="small">Stay ready to learn and improve!</p>
+</div>
+</section>
+</div>
+</main>
+
+<footer>ASTRA CORE © 2026 | Learn. Practise. Improve.</footer>
+
+<script>
+document.getElementById("regForm").addEventListener("submit",function(e){
+e.preventDefault();
+const name=document.getElementById("studentName").value.trim();
+document.getElementById("welcome").textContent="Welcome, "+name+"!";
+document.getElementById("register").style.display="none";
+document.getElementById("dashboard").style.display="block";
+});
+
+function showPage(page){
+document.querySelectorAll("#dashboard section").forEach(function(s){
+s.style.display="none";
+});
+document.getElementById(page).style.display="block";
+}
+</script>
+
 </body>
 </html>
