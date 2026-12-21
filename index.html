@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASTRA CORE - Study Assistant</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+      text-align: center;
+    }
+    header {
+      background: #17243a;
+      padding: 25px;
+      color: #72b7ff;
+    }
+    main {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .panel {
+      background: #1b2940;
+      padding: 25px;
+      border-radius: 14px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    button {
+      background: #287bd1;
+      color: white;
+      border: none;
+      font-weight: bold;
+    }
+    input, select {
+      background: #101827;
+      color: white;
+      border: 1px solid #52647d;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ASTRA CORE</h1>
+    <p>Your intelligent study companion</p>
+  </header>
+
+  <main>
+    <section class="panel" id="register">
+      <h2>Student Registration</h2>
+      <p>Join our SS3 study community.</p>
+
+      <form id="registrationForm">
+        <input id="name" placeholder="Full name" required>
+        <input id="email" type="email" placeholder="Email address" required>
+
+        <select required>
+          <option value="">Select class</option>
+          <option>SS3</option>
+        </select>
+
+        <select required>
+          <option value="">Choose subject</option>
+          <option>Mathematics</option>
+          <option>English</option>
+          <option>Physics</option>
+          <option>Chemistry</option>
+        </select>
+
+        <button type="submit">Register</button>
+      </form>
+    </section>
+
+    <section class="panel" id="dashboard" hidden>
+      <h2>Welcome, <span id="student"></span>!</h2>
+      <p>Welcome to ASTRA CORE.</p>
+      <p>10-question quizzes</p>
+      <p>Weekly student rankings</p>
+      <p>Saturday: 10 AM</p>
+      <p>Sunday: Time to be confirmed</p>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("registrationForm")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+        document.getElementById("student").textContent =
+          document.getElementById("name").value;
+        document.getElementById("register").hidden = true;
+        document.getElementById("dashboard").hidden = false;
+      });
+  </script>
+</body>
+</html>
