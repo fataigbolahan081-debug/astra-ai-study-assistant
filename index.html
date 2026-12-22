@@ -6,8 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ASTRA CORE - Student Registration</title>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
   <style>
     * { box-sizing: border-box; }
 
@@ -21,33 +19,42 @@
 
     .container {
       max-width: 480px;
-      margin: 30px auto;
+      margin: 25px auto;
       padding: 25px;
       background: #1e293b;
       border-radius: 15px;
     }
 
-    h1 { color: #60a5fa; text-align: center; }
-    p { color: #cbd5e1; text-align: center; }
+    h1 {
+      color: #60a5fa;
+      text-align: center;
+    }
+
+    p {
+      color: #cbd5e1;
+      text-align: center;
+      line-height: 1.5;
+    }
 
     label {
       display: block;
       margin-top: 15px;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
 
     input, select {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       border: 1px solid #475569;
       border-radius: 7px;
       background: #0f172a;
       color: white;
+      font-size: 15px;
     }
 
     button {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       margin-top: 22px;
       background: #2563eb;
       color: white;
@@ -57,20 +64,25 @@
       cursor: pointer;
     }
 
-    button:disabled { opacity: 0.6; }
+    button:disabled {
+      opacity: 0.6;
+    }
 
     #message {
       margin-top: 15px;
       text-align: center;
-      line-height: 1.5;
+      overflow-wrap: anywhere;
     }
   </style>
 </head>
 
 <body>
+
   <div class="container">
+
     <h1>ASTRA CORE</h1>
-    <p>SS3 Student Registration</p>
+    <p>Your SS3 Study Assistant</p>
+    <p>Register to join our learning community.</p>
 
     <form id="registrationForm">
 
@@ -95,76 +107,100 @@
 
       <label>Intended University Course</label>
       <input id="course" type="text" required
-             placeholder="e.g. Engineering">
+             placeholder="Your intended course">
 
       <label>JAMB Subject 1</label>
-      <select class="subject" required>
-        <option value="">Select subject</option>
+      <select class="subject" required disabled>
+        <option value="">Select your stream first</option>
       </select>
 
       <label>JAMB Subject 2</label>
-      <select class="subject" required>
-        <option value="">Select subject</option>
+      <select class="subject" required disabled>
+        <option value="">Select your stream first</option>
       </select>
 
       <label>JAMB Subject 3</label>
-      <select class="subject" required>
-        <option value="">Select subject</option>
+      <select class="subject" required disabled>
+        <option value="">Select your stream first</option>
       </select>
 
-      <p>Use English Language as your compulsory fourth JAMB subject.</p>
+      <p>English Language is compulsory for every student.</p>
 
       <button id="registerButton" type="submit">
         Register for ASTRA CORE
       </button>
 
       <div id="message"></div>
+
     </form>
   </div>
 
-  <script>
-    // Replace these two values with your Supabase project details.
-    const     const SUPABASE_URL =  https://yyefyzxgbswklkjlizky.supabase.co/rest/v1/= "YOUR_SUPABASE_PROJECT_URL";
-    const SUPABASE_KEY = sb_publishable_ysV0MgMPy7pRfugwycBFdQ_-j3TOMqn const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+  <script>
+    // ADD YOUR SUPABASE DETAILS HERE
+    const SUPABASE_URL = "PASTE YOUR PROJECT URL HERE";
+    const SUPABASE_KEY = "PASTE YOUR PUBLISHABLE KEY HERE";
+
+    // SUBJECT OPTIONS
     const subjectOptions = {
       Science: [
-        "Mathematics", "Physics", "Chemistry", "Biology",
-        "Further Mathematics", "Agricultural Science",
+        "Mathematics",
+        "Physics",
+        "Chemistry",
+        "Biology",
+        "Further Mathematics",
+        "Agricultural Science",
         "Computer Studies"
       ],
+
       Arts: [
-        "Literature in English", "Government", "History",
-        "Christian Religious Studies", "Islamic Studies",
-        "French", "Economics"
+        "Literature in English",
+        "Government",
+        "History",
+        "Christian Religious Studies",
+        "Islamic Studies",
+        "French",
+        "Economics"
       ],
+
       Commercial: [
-        "Economics", "Commerce", "Financial Accounting",
-        "Government", "Mathematics", "Geography"
+        "Economics",
+        "Commerce",
+        "Financial Accounting",
+        "Government",
+        "Mathematics",
+        "Geography"
       ]
     };
 
+    // LOAD SUBJECTS WHEN STREAM IS SELECTED
     const streamInput = document.getElementById("stream");
     const subjectInputs = document.querySelectorAll(".subject");
 
     streamInput.addEventListener("change", function () {
       const subjects = subjectOptions[this.value] || [];
 
-      subjectInputs.forEach(select => {
-        select.innerHTML = '<option value="">Select subject</option>';
+      subjectInputs.forEach(function (select) {
+        select.innerHTML = "";
 
-        subjects.forEach(subject => {
+        const firstOption = document.createElement("option");
+        firstOption.value = "";
+        firstOption.textContent = "Select subject";
+        select.appendChild(firstOption);
+
+        subjects.forEach(function (subject) {
           const option = document.createElement("option");
           option.value = subject;
           option.textContent = subject;
           select.appendChild(option);
         });
+
+        select.disabled = subjects.length === 0;
       });
     });
 
+    // STUDENT REGISTRATION
     document.getElementById("registrationForm")
       .addEventListener("submit", async function (event) {
 
@@ -180,16 +216,28 @@
       const course = document.getElementById("course").value.trim();
 
       const jambSubjects = Array.from(subjectInputs)
-        .map(select => select.value);
+        .map(function (select) {
+          return select.value;
+        });
 
-      if (new Set(jambSubjects).size !== 3) {
-        message.textContent = "Please choose three different subjects.";
+      if (new Set(jambSubjects).size !== 3 ||
+          jambSubjects.some(function (subject) {
+            return !subject;
+          })) {
+        message.textContent = "Please select three different subjects.";
         return;
       }
 
-      if (SUPABASE_URL.includes("YOUR_SUPABASE") ||
-          SUPABASE_KEY.includes("YOUR_SUPABASE")) {
-        message.textContent = "Please add your Supabase project details first.";
+      if (
+        SUPABASE_URL.includes("PASTE YOUR") ||
+        SUPABASE_KEY.includes("PASTE YOUR")
+      ) {
+        message.textContent = "Please add your Supabase details in the code.";
+        return;
+      }
+
+      if (!window.supabase) {
+        message.textContent = "Connection library did not load. Please refresh and try again.";
         return;
       }
 
@@ -197,7 +245,12 @@
       message.textContent = "Registering your account...";
 
       try {
-        const { data, error } = await supabaseClient.auth.signUp({
+        const client = window.supabase.createClient(
+          SUPABASE_URL,
+          SUPABASE_KEY
+        );
+
+        const { data, error } = await client.auth.signUp({
           email: email,
           password: password,
           options: {
@@ -210,23 +263,25 @@
           }
         });
 
-        if (error) throw error;
+        if (error) {
+          throw error;
+        }
 
         if (data.session) {
           message.textContent =
             "Registration successful! Welcome to ASTRA CORE, " + fullName + ".";
         } else {
           message.textContent =
-            "Registration received! Please check your email for a confirmation link before signing in.";
+            "Registration received! Please check your email to confirm your account.";
         }
-
-        button.disabled = false;
 
       } catch (error) {
         message.textContent = "Registration failed: " + error.message;
+      } finally {
         button.disabled = false;
       }
     });
   </script>
+
 </body>
 </html>
